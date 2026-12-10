@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { X, Play } from "lucide-react";
 import VideoPlayer from "./VideoPlayer";
@@ -108,9 +107,7 @@ function ContinueWatching() {
               <div className="progress-track">
                 <div
                   className="progress-fill"
-                  style={{
-                    width: `${movie.progress}%`,
-                  }}
+                  style={{ width: `${movie.progress}%` }}
                 />
               </div>
 
@@ -123,8 +120,8 @@ function ContinueWatching() {
                 min="0"
                 max="100"
                 value={movie.progress}
-                onChange={(e) =>
-                  handleProgress(movie.id, e.target.value)
+                onChange={(event) =>
+                  handleProgress(movie.id, event.target.value)
                 }
                 className="progress-slider"
                 aria-label={`${movie.title} watch progress`}

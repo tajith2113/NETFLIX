@@ -1,5 +1,3 @@
-
-import React from "react";
 import {
   Routes,
   Route,
@@ -48,7 +46,6 @@ function Home() {
     <>
       <Navbar />
       <Banner />
-
       <ContinueWatching />
       <MovieBrowser />
 
@@ -57,7 +54,12 @@ function Home() {
         <MovieRow title="Popular on Netflix" movies={movies.popular} />
         <MovieRow title="Top Rated Movies" movies={movies.topRated} />
         <MovieRow title="Action Movies" movies={movies.action} />
-        <MovieRow title="Stranger Things" movies={[movies.action.find((movie) => movie.id === 24)].filter(Boolean)} />
+        <MovieRow
+          title="Stranger Things"
+          movies={movies.action
+            .filter((movie) => movie.id === 24)
+            .slice(0, 1)}
+        />
       </div>
 
       <Footer />
@@ -92,15 +94,8 @@ function App() {
         }
       />
 
-      <Route
-        path="/login"
-        element={<><Login /></>}
-      />
-
-      <Route
-        path="/signup"
-        element={<><Signup /></>}
-      />
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
 
       <Route
         path="/search"
@@ -141,7 +136,6 @@ function App() {
       <Route path="/tv-shows" element={<Navigate to="/browse" replace />} />
       <Route path="/movies" element={<Navigate to="/browse" replace />} />
       <Route path="/new-popular" element={<Navigate to="/browse" replace />} />
-
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
